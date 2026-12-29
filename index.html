@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STOP CAPITOLIU! - Rezistența din Panem</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #2b0918 0%, #3a0ca3 45%, #590d22 100%);
+      color: #fff3e6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Bandă de alertă sus */
+    .marquee {
+      background-color: #ff6b00;
+      color: #1f0510;
+      font-weight: 900;
+      padding: 10px 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 4px solid #7209b7;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: radial-gradient(circle at center, rgba(255, 107, 0, 0.25), transparent 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #7209b7;
+      color: #ffbe0b;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-bottom: 15px;
+      border: 2px solid #ff6b00;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      color: #ff7b00;
+      text-shadow: 4px 4px 0px #590d22, -2px -2px 0px #7209b7;
+      line-height: 1.1;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #ffd6a5;
+      max-width: 700px;
+      margin: 0 auto 25px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Banner special cu rima */
+    .rhyme-banner {
+      background: linear-gradient(90deg, #7209b7, #590d22, #ff6b00);
+      border: 4px solid #ffbe0b;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: rotate(-0.5deg);
+    }
+
+    .rhyme-banner p {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 2px 2px 0px #2b0918;
+      line-height: 1.4;
+    }
+
+    .rhyme-banner span {
+      color: #ffbe0b;
+      text-decoration: underline wavy #ff6b00;
+    }
+
+    /* Carduri de lozinci */
+    .slogans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(43, 9, 24, 0.85);
+      border: 3px solid #ff6b00;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      border-color: #b5179e;
+    }
+
+    .card h2 {
+      color: #ff9e00;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: #f8edeb;
+      line-height: 1.5;
+    }
+
+    /* Secțiunea Petiție / Semnături */
+    .petition-box {
+      background: linear-gradient(145deg, #2b0918, #480ca8);
+      border: 4px solid #ff6b00;
+      border-radius: 20px;
+      padding: 35px 25px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .petition-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .petition-header h2 {
+      color: #ff9e00;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .votes-badge {
+      display: inline-block;
+      background: #ff6b00;
+      color: #1f0510;
+      font-size: 1.3rem;
+      font-weight: 900;
+      padding: 10px 24px;
+      border-radius: 50px;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.5);
+    }
+
+    .petition-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .petition-form input,
+    .petition-form select {
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid #b5179e;
+      background-color: #1f0510;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .petition-form input:focus,
+    .petition-form select:focus {
+      border-color: #ffbe0b;
+    }
+
+    .btn-sign {
+      background: linear-gradient(90deg, #ff6b00, #ffbe0b);
+      color: #1f0510;
+      border: none;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      border-radius: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 5px 0 #7209b7;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-sign:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #7209b7;
+    }
+
+    #sign-feedback {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #ffbe0b;
+      font-size: 1.1rem;
+    }
+
+    .recent-signers {
+      max-width: 500px;
+      margin: 25px auto 0;
+      background: rgba(31, 5, 16, 0.7);
+      padding: 15px 20px;
+      border-radius: 12px;
+      border: 1px dashed #ff9e00;
+    }
+
+    .recent-signers h4 {
+      color: #ff9e00;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    #signers-list {
+      list-style: none;
+      font-size: 0.95rem;
+      color: #ffd6a5;
+    }
+
+    #signers-list li {
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Zona interactivă comică */
+    .rebellion-box {
+      background: linear-gradient(145deg, #590d22, #3c096c);
+      border: 4px dashed #ff8500;
+      border-radius: 20px;
+      padding: 35px 25px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .rebellion-box h2 {
+      color: #ffbe0b;
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-rebel {
+      background: linear-gradient(90deg, #ff6b00, #ff9e00);
+      color: #2b0918;
+      border: none;
+      padding: 15px 26px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 10px 6px;
+      box-shadow: 0 6px 0 #7209b7;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .btn-rebel:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #7209b7;
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, #7209b7, #b5179e);
+      color: #fff;
+      box-shadow: 0 6px 0 #ff6b00;
+    }
+
+    .btn-purple:active {
+      box-shadow: 0 2px 0 #ff6b00;
+    }
+
+    .btn-wine {
+      background: linear-gradient(90deg, #800f2f, #a4133c);
+      color: #ffbe0b;
+      box-shadow: 0 6px 0 #ff9e00;
+    }
+
+    .btn-wine:active {
+      box-shadow: 0 2px 0 #ff9e00;
+    }
+
+    #status-message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffbe0b;
+      min-height: 32px;
+    }
+
+    .counter-pill {
+      display: inline-block;
+      margin-top: 12px;
+      background: #2b0918;
+      border: 2px solid #ff6b00;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: #ff9e00;
+    }
+
+    /* Lista cu regulile noii lumi */
+    .manifesto {
+      background: rgba(114, 9, 183, 0.25);
+      border-left: 8px solid #ff6b00;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+    }
+
+    .manifesto h3 {
+      color: #ff9e00;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .manifesto ul {
+      list-style: none;
+    }
+
+    .manifesto li {
+      padding: 8px 0;
+      font-size: 1.1rem;
+      border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+    }
+
+    .manifesto li::before {
+      content: "🔥 ";
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background-color: #1f0510;
+      color: #d8bbff;
+      border-top: 3px solid #ff6b00;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="marquee">
+    ⚠️ ALERTĂ ÎN TOATE DISTRICTELE: STOP CAPITOLIU • FĂRĂ SNOW • FĂRĂ VARZĂ ÎMPUȚITĂ • FĂRĂ COPACUL SPÂNZURĂTORII ⚠️
+  </div>
+
+  <header>
+    <div class="badge">🔥 TRANSMISIUNE PIRATATA DIN DISTRICTUL 12 & 13 🔥</div>
+    <h1>STOP CAPITOLIU!<br>FĂRĂ CAPITOLIU!</h1>
+    <p class="subtitle">
+      Ne-am săturat de peruci neon, de reguli absurde și de Președintele Snow! E timpul ca districtele să preia controlul!
+    </p>
+  </header>
+
+  <main class="container">
+
+    <!-- Secțiunea cu rima ta -->
+    <section class="rhyme-banner">
+      <p>
+        „Snow, ia-ți trandafirul și pleacă departe,<br>
+        Că ne-am înarmat cu <span>tigăi și cu ligheane sparte!</span>” 🍳🪣💥
+      </p>
+    </section>
+
+    <!-- PETIȚIA INTERACTIVĂ -->
+    <section class="petition-box">
+      <div class="petition-header">
+        <h2>✍️ SEMNEAZĂ PETIȚIA ANTI-CAPITOLIU!</h2>
+        <p>Pune-ți semnătura ca să-l trimitem pe Snow la cules de varză!</p>
+        <div class="votes-badge">
+          🗳️ Voturi strânse: <span id="vote-counter">142</span>
+        </div>
+      </div>
+
+      <form class="petition-form" onsubmit="semneazaPetitia(event)">
+        <input type="text" id="voter-name" placeholder="Numele tău de rebel (ex: Katniss din 12)" required>
+        <input type="email" id="voter-email" placeholder="Emailul tău (nu-l dăm la Capitoliu, promis!)" required>
+        <select id="voter-district">
+          <option value="Districtul 12 (Cărbune & Ligheane)">Districtul 12 (Cărbune & Ligheane)</option>
+          <option value="Districtul 11 (Agricultură & Varză)">Districtul 11 (Agricultură & Varză)</option>
+          <option value="Districtul 13 (Rezistența Secretă)">Districtul 13 (Rezistența Secretă)</option>
+          <option value="Districtul 4 (Pescuit)">Districtul 4 (Pescuit)</option>
+          <option value="Refugiat din Capitoliu">Refugiat din Capitoliu</option>
+        </select>
+        <button type="submit" class="btn-sign">🔥 SEMNEAZĂ ACUM!</button>
+      </form>
+
+      <div id="sign-feedback"></div>
+
+      <div class="recent-signers">
