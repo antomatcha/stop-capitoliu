@@ -406,3 +406,141 @@
       <div id="sign-feedback"></div>
 
       <div class="recent-signers">
+        <h4>📜 Ultimii rebeli care au semnat:</h4>
+        <ul id="signers-list">
+          <li>🔥 <strong>Peeta Mellark</strong> (Districtul 12) — <em>„Aduc eu pâinea și tigăile!”</em></li>
+          <li>🔥 <strong>Haymitch</strong> (Districtul 12) — <em>„Fără Snow, fără varză împuțită!”</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slogans-grid">
+      <div class="card">
+        <h2>🚫 FĂRĂ COPACUL SPÂNZURĂTORII</h2>
+        <p>Schimbăm playlist-ul! Fără melodii sinistre prin pădure. De azi ascultăm doar hituri de libertate și petrecere în toate cele 12 districte.</p>
+      </div>
+
+      <div class="card">
+        <h2>❄️➡️🫠 FĂRĂ SNOW, FĂRĂ VARZĂ ÎMPUȚITĂ</h2>
+        <p>Gata cu trandafirii albi care miros a conspirație și a varză uitată în beci! Trimitem tot Capitoliul la spălat vase în Districtul 12.</p>
+      </div>
+
+      <div class="card">
+        <h2>🏹 GAIȚA-ZEFLEMISTOARE ÎN ACȚIUNE</h2>
+        <p>Dacă arde, arde cu noi! În loc de Jocurile Foamei, organizăm Campionatul Național de Plăcinte Calde și Grătar Liber.</p>
+      </div>
+    </section>
+
+    <section class="rebellion-box">
+      <h2>🎯 BUTONUL DE REVOLTĂ ANTI-CAPITOLIU</h2>
+      <p>Apasă ca să sabotezi transmisiunile lui Snow, să arunci cu varză sau să bați în ligheane!</p>
+      
+      <button class="btn-rebel" onclick="aruncaVarza()">🥬 Aruncă cu varză în Snow</button>
+      <button class="btn-rebel btn-wine" onclick="bateLigheane()">🪣 Bate în tigăi și ligheane</button>
+      <button class="btn-rebel btn-purple" onclick="semnalRevolta()">🔥 Trimite semnalul Gaiței</button>
+
+      <div id="status-message">Așteptăm semnalul tău, tributule liber...</div>
+      <div class="counter-pill">Nivel Revoltă: <span id="revolt-count">0</span>%</div>
+    </section>
+
+    <section class="manifesto">
+      <h3>📜 Decretul Oficial al Districtele Unite:</h3>
+      <ul>
+        <li><strong>Articolul 1:</strong> Se interzice oficial numele „Snow” și orice miros de varză împuțită în raza de 500 km.</li>
+        <li><strong>Articolul 2:</strong> Copacul Spânzurătorii se transformă în parc de aventură cu tiroliană și vată de zahăr portocalie.</li>
+        <li><strong>Articolul 3:</strong> Armata oficială a rezistenței folosește exclusiv tigăi de fontă și ligheane sparte.</li>
+        <li><strong>Articolul 4:</strong> Singurele jocuri permise sunt „Cine mănâncă mai mulți cozonaci” și „Nu te supăra, frate”.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Creionat de Rezistență • Culori oficiale: Portocaliu de Foc, Mov Rebel & Vișiniu de Panem 🔥
+  </footer>
+
+  <script>
+    let totalVoturi = localStorage.getItem("voturiAntiCapitoliu")
+      ? parseInt(localStorage.getItem("voturiAntiCapitoliu"))
+      : 142;
+
+    document.getElementById("vote-counter").innerText = totalVoturi;
+
+    function semneazaPetitia(event) {
+      event.preventDefault();
+
+      const nume = document.getElementById("voter-name").value.trim();
+      const email = document.getElementById("voter-email").value.trim();
+      const district = document.getElementById("voter-district").value;
+
+      if (!nume || !email) return;
+
+      totalVoturi++;
+      localStorage.setItem("voturiAntiCapitoliu", totalVoturi);
+      document.getElementById("vote-counter").innerText = totalVoturi;
+
+      document.getElementById("sign-feedback").innerText =
+        `🎉 Mulțumim, ${nume}! Semnătura ta din ${district} a fost înregistrată!`;
+
+      const lista = document.getElementById("signers-list");
+      const itemNou = document.createElement("li");
+      itemNou.innerHTML = `🔥 <strong>${nume}</strong> (${district}) — <em>„Jos Capitoliul!”</em>`;
+      lista.prepend(itemNou);
+
+      document.getElementById("voter-name").value = "";
+      document.getElementById("voter-email").value = "";
+    }
+
+    let nivelRevolta = 0;
+
+    const repliciVarza = [
+      "💥 BOOOM! O varză împuțită a aterizat fix pe freza lui Snow!",
+      "🥬 Direct la țintă! Trandafirul alb al lui Snow s-a ofilit instantaneu!",
+      "😂 Capitoliul a intrat în panică! Nimeni nu știe de unde vine mirosul de varză!",
+      "🎯 Lovitură critică! Effie Trinket a leșinat când a văzut varza pe covorul roșu!"
+    ];
+
+    const repliciLigheane = [
+      "CLANG! CLANG! BONG! Tot Capitoliul și-a pus mâinile la urechi de la ligheanele sparte!",
+      "🍳 Tigăile sună atât de tare încât paznicii au fugit în pijamale!",
+      "🪣 Un lighean spart tocmai a zburat pe lângă palatul lui Snow!",
+      "🔊 Concert de tigăi în Districtul 12! Snow își face bagajele și pleacă!"
+    ];
+
+    const repliciSemnal = [
+      "🐦 Fluieratul Gaiței-Zeflemistoare răsună în toate cele 12 districte!",
+      "🔥 Ecranele din Capitoliu au fost hack-uite! Rulează doar mesajul: FĂRĂ CAPITOLIU!",
+      "⚡ Districtul 11 și Districtul 12 au tăiat curentul la petrecerea lui Snow!",
+      "🏹 Arcul e pregătit! Niciun tribut nu mai intră în arenă!"
+    ];
+
+    function actualizeazaProgres(mesaj) {
+      nivelRevolta = Math.min(100, nivelRevolta + 10);
+      document.getElementById("status-message").innerText = mesaj;
+
+      const counterEl = document.getElementById("revolt-count");
+      if (nivelRevolta >= 100) {
+        counterEl.innerText = "100% - CAPITOLIUL A CĂZUT! 🎉";
+      } else {
+        counterEl.innerText = nivelRevolta;
+      }
+    }
+
+    function aruncaVarza() {
+      const randomMsg = repliciVarza[Math.floor(Math.random() * repliciVarza.length)];
+      actualizeazaProgres(randomMsg);
+    }
+
+    function bateLigheane() {
+      const randomMsg = repliciLigheane[Math.floor(Math.random() * repliciLigheane.length)];
+      actualizeazaProgres(randomMsg);
+    }
+
+    function semnalRevolta() {
+      const randomMsg = repliciSemnal[Math.floor(Math.random() * repliciSemnal.length)];
+      actualizeazaProgres(randomMsg);
+    }
+  </script>
+
+</body>
+</html>
